@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhoisIsaiah | Salifu Isaiah — Cybersecurity &amp; Penetration Testing Portfolio</title>
+  <meta name="description" content="Cybersecurity and Penetration Testing portfolio of Salifu Isaiah (WhoisIsaiah) — Certified Offensive Security Associate (COSA), Vulnerability Assessment, and Executive Security Reporting." />
+
+  <!-- Google Fonts: Inter, Space Grotesk & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#070B12',
+            surface: '#0D1422',
+            surfaceHover: '#131D31',
+            borderSubtle: '#1E293B',
+            emeraldAccent: '#10B981',
+            cyanAccent: '#06B6D4',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #070B12;
+      color: #E2E8F0;
+      overflow-x: hidden;
+    }
+
+    .cyber-grid {
+      background-image:
+        linear-gradient(to right, rgba(16, 185, 129, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(6, 182, 212, 0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .glass-card {
+      background: rgba(13, 20, 34, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid #1E293B;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(16, 185, 129, 0.4);
+      box-shadow: 0 14px 34px -12px rgba(16, 185, 129, 0.18);
+    }
+
+    .portrait-glow {
+      box-shadow: 0 0 40px -10px rgba(16, 185, 129, 0.28), 0 0 24px -8px rgba(6, 182, 212, 0.22);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070B12;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #10B981;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Ambient Top Glow -->
+  <div class="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[560px] overflow-hidden">
+    <div class="mx-auto h-full max-w-6xl bg-[radial-gradient(ellipse_at_top,_rgba(16,185,129,0.14),_rgba(6,182,212,0.06)_45%,_transparent_75%)]"></div>
+  </div>
+
+  <!-- =====================================================================
+       1. STICKY NAVIGATION BAR
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#070B12]/90 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <!-- Brand Identity -->
+      <a href="#top" class="group flex items-center gap-3 focus:outline-none">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-500/35 bg-gradient-to-br from-emerald-500/20 to-cyan-500/10 font-mono text-sm font-bold text-emerald-400 transition group-hover:border-emerald-400">
+          WI
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display text-base font-bold tracking-tight text-white">Whois<span class="text-emerald-400">Isaiah</span></span>
+          <span class="hidden items-center gap-1.5 font-mono text-[10px] font-medium uppercase tracking-wider text-emerald-300/90 sm:flex">
+            <span class="relative flex h-2 w-2">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+            </span>
+            Available for Engagements
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav aria-label="Primary Navigation" class="hidden items-center gap-6 text-sm font-medium text-slate-300 md:flex">
+        <a href="#about" class="transition hover:text-emerald-400">About</a>
+        <a href="#projects" class="transition hover:text-emerald-400">Projects</a>
+        <a href="#methodology" class="transition hover:text-emerald-400">Methodology</a>
+        <a href="#certifications" class="transition hover:text-emerald-400">Certifications</a>
+        <a href="#contact" class="transition hover:text-emerald-400">Contact</a>
+      </nav>
+
+      <!-- Right Actions: Direct CTA to Contact + Mobile Menu Toggle -->
+      <div class="flex items-center gap-2.5">
+        <a
+          href="#contact"
+          class="scroll-to-message inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 px-3.5 py-2 text-xs font-semibold text-slate-950 shadow-md shadow-emerald-500/20 transition hover:brightness-110 sm:px-4 sm:text-sm"
+        >
+          <span>Hire / Contact</span>
+          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </a>
+
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Toggle Navigation Menu"
+          aria-expanded="false"
+          class="inline-flex items-center justify-center rounded-xl border border-slate-800 bg-[#0D1422] p-2.5 text-slate-300 transition hover:border-emerald-500/40 hover:text-white md:hidden"
+        >
+          <svg id="menuIconOpen" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menuIconClose" class="hidden h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden border-t border-slate-800/80 bg-[#090E18] px-4 py-4 md:hidden">
+      <div class="mb-3 flex items-center gap-2 rounded-xl border border-emerald-500/25 bg-emerald-500/10 px-3 py-2 font-mono text-[11px] uppercase tracking-wider text-emerald-300">
+        <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+        Available for Engagements
+      </div>
+      <nav class="flex flex-col space-y-1.5 text-sm font-medium text-slate-300">
+        <a href="#about" class="mobile-nav-link rounded-xl px-3 py-2.5 hover:bg-slate-800/70 hover:text-emerald-400">About &amp; Arsenal</a>
+        <a href="#projects" class="mobile-nav-link rounded-xl px-3 py-2.5 hover:bg-slate-800/70 hover:text-emerald-400">Featured Capstones</a>
+        <a href="#methodology" class="mobile-nav-link rounded-xl px-3 py-2.5 hover:bg-slate-800/70 hover:text-emerald-400">4-Phase Methodology</a>
+        <a href="#certifications" class="mobile-nav-link rounded-xl px-3 py-2.5 hover:bg-slate-800/70 hover:text-emerald-400">Certifications &amp; Credentials</a>
+        <a href="#contact" class="mobile-nav-link scroll-to-message rounded-xl px-3 py-2.5 hover:bg-slate-800/70 hover:text-emerald-400">Contact &amp; Message Form</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="cyber-grid">
+
+    <!-- =====================================================================
+         2. TWO-COLUMN HERO SECTION WITH OPERATOR PROFILE CARD
+         ===================================================================== -->
+    <section class="relative mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6 sm:pb-24 sm:pt-16">
+      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+
+        <!-- Left Column: Terminal Eyebrow, Headline, Bio & CTAs -->
+        <div class="lg:col-span-7">
+          <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 font-mono text-xs font-semibold text-emerald-300">
+            <span>// OFFENSIVE SECURITY &amp; PENETRATION TESTING</span>
+          </div>
+
+          <h1 class="font-display text-4xl font-bold tracking-tight text-white sm:text-6xl">
+            Whois<span class="bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">Isaiah</span>
+          </h1>
+
+          <p class="mt-2 font-mono text-sm font-medium text-cyan-300 sm:text-base">
+            Salifu Isaiah — Cybersecurity &amp; Ethical Hacking Specialist
+          </p>
+
+          <p class="mt-5 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
+            Certified Offensive Security Associate (<strong class="font-semibold text-white">COSA</strong>) specializing in structured vulnerability assessment, network and web application penetration testing, and executive remediation reporting. I uncover high-impact attack paths across infrastructure and translate technical proof-of-concepts into clear, actionable defenses.
+          </p>
+
+          <!-- Primary CTA Buttons -->
+          <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <a
+              href="#contact"
+              class="scroll-to-message inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 px-6 py-3.5 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-500/20 transition hover:brightness-110"
+            >
+              <span>Initiate Engagement</span>
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </a>
+
+            <a
+              href="#projects"
+              class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-[#0D1422] px-6 py-3.5 text-sm font-semibold text-slate-200 transition hover:border-cyan-400/50 hover:text-white"
+            >
+              <span>View Pentest Case Studies</span>
+            </a>
+          </div>
+
+          <!-- Quick Proof Strip -->
+          <div class="mt-8 grid grid-cols-3 gap-3 border-t border-slate-800/80 pt-6">
+            <div>
+              <div class="font-mono text-xs text-slate-400">INTERNSHIP RANK</div>
+              <div class="mt-0.5 text-sm font-bold text-emerald-400 sm:text-base">Tied 1st • 180 Pts</div>
+            </div>
+            <div>
+              <div class="font-mono text-xs text-slate-400">CAPSTONE FINDINGS</div>
+              <div class="mt-0.5 text-sm font-bold text-white sm:text-base">13 Mapped CVEs</div>
+            </div>
+            <div>
+              <div class="font-mono text-xs text-slate-400">CREDENTIAL</div>
+              <div class="mt-0.5 text-sm font-bold text-cyan-300 sm:text-base">COSA Certified</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Framed Operator Profile Card with Portrait -->
+        <div class="lg:col-span-5">
+          <div class="glass-card portrait-glow relative mx-auto max-w-md rounded-2xl p-5 sm:p-6">
+            <!-- Emerald Corner Brackets -->
+            <span class="pointer-events-none absolute left-2.5 top-2.5 h-4 w-4 rounded-tl-md border-l-2 border-t-2 border-emerald-400"></span>
+            <span class="pointer-events-none absolute right-2.5 top-2.5 h-4 w-4 rounded-tr-md border-r-2 border-t-2 border-emerald-400"></span>
+            <span class="pointer-events-none absolute bottom-2.5 left-2.5 h-4 w-4 rounded-bl-md border-b-2 border-l-2 border-cyan-400"></span>
+            <span class="pointer-events-none absolute bottom-2.5 right-2.5 h-4 w-4 rounded-br-md border-b-2 border-r-2 border-cyan-400"></span>
+
+            <!-- Card Top Status Header -->
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3 font-mono text-[11px]">
+              <span class="text-emerald-400">OPERATOR_ID // 0x01</span>
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-emerald-300">
+                <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                ACTIVE
+              </span>
+            </div>
+
+            <!-- Portrait Image Container (Loads local profile.jpg, falls back cleanly to GitHub avatar) -->
+            <div class="mt-4 flex flex-col items-center text-center">
+              <div class="relative h-36 w-36 overflow-hidden rounded-2xl border-2 border-emerald-500/40 bg-[#070B12] shadow-lg sm:h-40 sm:w-40">
+                <img
+                  src="profile.jpg"
+                  onerror="this.onerror=null; this.src='https://github.com/WhoisIsaiah.png';"
+                  alt="Salifu Isaiah (WhoisIsaiah) — Cybersecurity Specialist"
+                  class="h-full w-full object-cover object-top"
+                />
+              </div>
+
+              <h2 class="mt-4 font-display text-xl font-bold text-white">Salifu Isaiah</h2>
+              <p class="font-mono text-xs text-cyan-300">@WhoisIsaiah • CSEAN Member</p>
+            </div>
+
+            <!-- Structured Operator Metadata -->
+            <div class="mt-4 space-y-2 rounded-xl border border-slate-800/90 bg-[#070B12]/90 p-3.5 font-mono text-xs">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-slate-400">HANDLE:</span>
+                <span class="font-semibold text-white">@WhoisIsaiah</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-slate-400">TRACK:</span>
+                <span class="font-semibold text-cyan-300">Offensive Security</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-slate-400">INTERNSHIP RANK:</span>
+                <span class="font-semibold text-emerald-400">Tied 1st • 180 Pts</span>
+              </div>
+            </div>
+
+            <!-- Direct Icon/Pill Links (Email jumps to #contact message box) -->
+            <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
+              <!-- Email -> Scrolls to #contact & focuses message -->
+              <a
+                href="#contact"
+                title="Send Email Message"
+                class="scroll-to-message inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-3 py-2 font-mono text-xs font-medium text-emerald-300 transition hover:border-emerald-400 hover:bg-emerald-500/20 hover:text-white"
+              >
+                <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                <span>Email</span>
+              </a>
+
+              <!-- LinkedIn -->
+              <a
+                href="https://www.linkedin.com/search/results/all/?keywords=SALIFU%20ISAIAH"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="LinkedIn: SALIFU ISAIAH"
+                class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900/90 px-3 py-2 font-mono text-xs font-medium text-slate-200 transition hover:border-cyan-400/50 hover:text-cyan-300"
+              >
+                <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                </svg>
+                <span>LinkedIn</span>
+              </a>
+
+              <!-- X / Twitter -->
+              <a
+                href="https://x.com/whoisIsaiah_"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="X (Twitter): @whoisIsaiah_"
+                class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900/90 px-3 py-2 font-mono text-xs font-medium text-slate-200 transition hover:border-cyan-400/50 hover:text-cyan-300"
+              >
+                <svg class="h-3 w-3 fill-current" viewBox="0 0 24 24">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                </svg>
+                <span>X</span>
+              </a>
+
+              <!-- GitHub -->
+              <a
+                href="https://github.com/WhoisIsaiah"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="GitHub: WhoisIsaiah"
+                class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900/90 px-3 py-2 font-mono text-xs font-medium text-slate-200 transition hover:border-emerald-400/50 hover:text-emerald-300"
+              >
+                <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                </svg>
+                <span>GitHub</span>
+              </a>
+
+              <!-- WhatsApp -->
+              <a
+                href="https://wa.me/2348119796655"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="WhatsApp: 08119796655"
+                class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-3 py-2 font-mono text-xs font-medium text-emerald-300 transition hover:border-emerald-400 hover:bg-emerald-500/20 hover:text-white"
+              >
+                <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.486 2 2 6.486 2 12c0 1.855.507 3.591 1.389 5.084L2 22l5.066-1.329A9.946 9.946 0 0012 22c5.514 0 10-4.486 10-10S17.514 2 12 2z" />
+                </svg>
+                <span>WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. FEATURED CAPSTONE & SECURITY ENGAGEMENTS (#projects)
+         ===================================================================== -->
+    <section id="projects" class="border-t border-slate-800/80 bg-[#090E18]/80 py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">// 01. Offensive Engagements</span>
+            <h2 class="mt-2 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">Featured Capstone &amp; Security Labs</h2>
+            <p class="mt-2 max-w-2xl text-sm text-slate-400 sm:text-base">
+              Documented penetration testing assessments complete with terminal evidence, CVE mappings, and prioritized remediation roadmaps.
+            </p>
+          </div>
+          <a
+            href="https://github.com/WhoisIsaiah"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-cyan-400 transition hover:text-cyan-300"
+          >
+            <span>Explore GitHub Repositories</span>
+            <span>&rarr;</span>
+          </a>
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
+
+          <!-- CARD 1 (FEATURED): Enterprise Vulnerability Assessment & Penetration Test — Metasploitable 2 -->
+          <article class="glass-card flex flex-col justify-between rounded-2xl p-6 lg:col-span-2">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="rounded-full border border-emerald-500/35 bg-emerald-500/10 px-3 py-1 font-mono text-xs font-semibold text-emerald-300">
+                  TechBiz Security Internship • Cohort Batch B-503
+                </span>
+                <span class="rounded-full border border-cyan-500/35 bg-cyan-500/10 px-3 py-1 font-mono text-xs font-semibold text-cyan-300">
+                  180/180 Score • Tied 1st Place
+                </span>
+              </div>
+
+              <h3 class="mt-4 font-display text-xl font-bold text-white sm:text-2xl">
+                Enterprise Vulnerability Assessment &amp; Penetration Test — Metasploitable 2
+              </h3>
+
+              <p class="mt-3 text-sm leading-relaxed text-slate-300">
+                Executed a full-scope penetration test against <code class="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-xs text-cyan-300">10.0.2.3</code> from Kali Linux. Discovered <strong class="text-white">23 open TCP ports</strong> across all 65,535 ports, mapped <strong class="text-white">13 distinct vulnerabilities</strong> across Critical, High, Medium, Low, and Informational tiers, and achieved verified root privilege (<code class="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-xs text-emerald-300">uid=0</code>) via the <code class="font-mono text-xs text-white">vsftpd 2.3.4</code> backdoor.
+              </p>
+
+              <!-- Severity Breakdown Pills -->
+              <div class="mt-4 flex flex-wrap gap-2 font-mono text-xs">
+                <span class="rounded-lg border border-rose-500/35 bg-rose-500/10 px-2.5 py-1 text-rose-300">2 Critical</span>
+                <span class="rounded-lg border border-amber-500/35 bg-amber-500/10 px-2.5 py-1 text-amber-300">1 High</span>
+                <span class="rounded-lg border border-cyan-500/35 bg-cyan-500/10 px-2.5 py-1 text-cyan-300">6 Medium</span>
+                <span class="rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1 text-slate-300">2 Low</span>
+                <span class="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-emerald-300">2 Info</span>
+              </div>
+
+              <!-- Tooling Tags -->
+              <div class="mt-4 flex flex-wrap gap-2 font-mono text-[11px] text-slate-300">
+                <span class="rounded-md border border-slate-800 bg-[#070B12] px-2.5 py-1">Kali Linux</span>
+                <span class="rounded-md border border-slate-800 bg-[#070B12] px-2.5 py-1">Nmap</span>
+                <span class="rounded-md border border-slate-800 bg-[#070B12] px-2.5 py-1">Metasploit Framework</span>
+                <span class="rounded-md border border-slate-800 bg-[#070B12] px-2.5 py-1">Netcat</span>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="mt-6 flex flex-wrap items-center gap-3 border-t border-slate-800/80 pt-5">
+              <button
+                id="openMatrixBtn"
+                type="button"
+                class="inline-flex items-center gap-2 rounded-xl bg-emerald-500/15 px-4 py-2.5 text-xs font-semibold text-emerald-300 ring-1 ring-inset ring-emerald-500/40 transition hover:bg-emerald-500/25 hover:text-white sm:text-sm"
+              >
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                <span>Inspect 13-Finding Matrix</span>
+              </button>
+
+              <a
+                href="https://github.com/WhoisIsaiah/TechBiz-Security-Capstone-Pentest-Metasploitable2"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/90 px-4 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-cyan-400/50 hover:text-white sm:text-sm"
+              >
+                <span>View GitHub Report</span>
+                <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Right Column Stacked Cards: Card 2 & Card 3 -->
+          <div class="flex flex-col gap-6">
+            <!-- CARD 2: TS Academy Cybersecurity Capstone & Applied Security Labs -->
+            <article class="glass-card flex flex-1 flex-col justify-between rounded-2xl p-6">
+              <div>
+                <span class="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 font-mono text-xs font-semibold text-cyan-300">
+                  Capstone &amp; Applied Labs
+                </span>
+                <h3 class="mt-3 font-display text-lg font-bold text-white">
+                  TS Academy Cybersecurity Capstone &amp; Applied Security Labs
+                </h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+                  End-to-end reconnaissance, deep service enumeration, exploitation verification, and structured remediation reporting backed by verified terminal logs.
+                </p>
+              </div>
+
+              <div class="mt-5 border-t border-slate-800/80 pt-4">
+                <a
+                  href="https://github.com/WhoisIsaiah"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-cyan-400 transition hover:text-cyan-300"
+                >
+                  <span>View Repository on GitHub</span>
+                  <span>&rarr;</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- CARD 3: TryHackMe Offensive Security Rooms -->
+            <article class="glass-card flex flex-1 flex-col justify-between rounded-2xl p-6">
+              <div>
+                <span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-xs font-semibold text-emerald-300">
+                  100% Completed • Hands-On
+                </span>
+                <h3 class="mt-3 font-display text-lg font-bold text-white">
+                  TryHackMe Offensive Security Rooms
+                </h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+                  Completed <strong class="text-white">Basic Pentesting</strong> and <strong class="text-white">Vulnversity</strong>—covering service enumeration, web upload bypasses, SUID binary abuse, and Linux privilege escalation.
+                </p>
+              </div>
+
+              <div class="mt-4 flex flex-wrap gap-1.5 pt-2 font-mono text-[11px] text-slate-400">
+                <span class="rounded-md border border-slate-800 bg-[#070B12] px-2 py-0.5">Gobuster</span>
+                <span class="rounded-md border border-slate-800 bg-[#070B12] px-2 py-0.5">SUID PrivEsc</span>
+                <span class="rounded-md border border-slate-800 bg-[#070B12] px-2 py-0.5">Upload Bypass</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. INTERACTIVE 4-PHASE PENETRATION TESTING METHODOLOGY (#methodology)
+         ===================================================================== -->
+    <section id="methodology" class="border-t border-slate-800/80 py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-400">// 02. Execution Framework</span>
+            <h2 class="mt-2 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">4-Phase Penetration Testing Methodology</h2>
+          </div>
+          <span class="rounded-lg border border-slate-800 bg-[#0D1422] px-3 py-1.5 font-mono text-xs text-slate-400">
+            Select a phase to inspect workflow
+          </span>
+        </div>
+
+        <div class="glass-card mt-8 rounded-2xl p-5 sm:p-8">
+          <!-- Phase Switcher Tabs -->
+          <div role="tablist" aria-label="Penetration Testing Phases" class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+            <button
+              type="button"
+              data-phase="0"
+              class="phase-btn active flex flex-col items-start rounded-xl border border-emerald-500/60 bg-emerald-500/15 p-3.5 text-left transition"
+            >
+              <span class="font-mono text-[11px] font-semibold text-emerald-400">01. RECONNAISSANCE</span>
+              <span class="mt-1 text-xs font-bold text-white sm:text-sm">Target Scope &amp; Discovery</span>
+            </button>
+
+            <button
+              type="button"
+              data-phase="1"
+              class="phase-btn flex flex-col items-start rounded-xl border border-slate-800 bg-[#070B12]/90 p-3.5 text-left transition hover:border-slate-700"
+            >
+              <span class="font-mono text-[11px] font-semibold text-slate-400">02. SCANNING &amp; ENUM</span>
+              <span class="mt-1 text-xs font-bold text-slate-200 sm:text-sm">Ports, Services &amp; CVEs</span>
+            </button>
+
+            <button
+              type="button"
+              data-phase="2"
+              class="phase-btn flex flex-col items-start rounded-xl border border-slate-800 bg-[#070B12]/90 p-3.5 text-left transition hover:border-slate-700"
+            >
+              <span class="font-mono text-[11px] font-semibold text-slate-400">03. EXPLOITATION</span>
+              <span class="mt-1 text-xs font-bold text-slate-200 sm:text-sm">Validation &amp; PrivEsc</span>
+            </button>
+
+            <button
+              type="button"
+              data-phase="3"
+              class="phase-btn flex flex-col items-start rounded-xl border border-slate-800 bg-[#070B12]/90 p-3.5 text-left transition hover:border-slate-700"
+            >
+              <span class="font-mono text-[11px] font-semibold text-slate-400">04. REPORTING</span>
+              <span class="mt-1 text-xs font-bold text-slate-200 sm:text-sm">Remediation Roadmap</span>
+            </button>
+          </div>
+
+          <!-- Active Phase Details -->
+          <div class="mt-6 rounded-xl border border-slate-800 bg-[#070B12]/95 p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 id="phaseTitle" class="font-display text-lg font-bold text-emerald-400 sm:text-xl">01. Reconnaissance &amp; Target Baseline</h3>
+              <span id="phaseBadge" class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-xs text-emerald-300">
+                Active Host &amp; Boundary Verification
+              </span>
+            </div>
+
+            <p id="phaseObjective" class="mt-3 text-sm leading-relaxed text-slate-300">
+              Confirm authorized engagement scope, validate live target reachability, and establish latency/TTL baselines before initiating port sweeps.
+            </p>
+
+            <div class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
+              <div class="rounded-xl border border-slate-800 bg-[#0D1422]/80 p-4">
+                <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-cyan-400">Concrete Commands &amp; Tooling</div>
+                <pre id="phaseCommands" class="mt-2 overflow-x-auto font-mono text-xs leading-relaxed text-slate-200">ping -c 4 10.0.2.3
+arp-scan --localnet
+whois / dig target-scope</pre>
+              </div>
+
+              <div class="rounded-xl border border-slate-800 bg-[#0D1422]/80 p-4">
+                <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-400">Phase Deliverable</div>
+                <p id="phaseDeliverable" class="mt-2 text-xs leading-relaxed text-slate-200 sm:text-sm">
+                  Verified live target IP inventory, network reachability confirmation, and documented rules-of-engagement baseline.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. CERTIFICATIONS & CREDENTIALS (#certifications)
+         ===================================================================== -->
+    <section id="certifications" class="border-t border-slate-800/80 bg-[#090E18]/80 py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">// 03. Verified Credentials</span>
+        <h2 class="mt-2 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">Certifications, Training &amp; Affiliations</h2>
+        <p class="mt-2 max-w-2xl text-sm text-slate-400 sm:text-base">
+          Recognized offensive security certification, top-ranked internship performance, and active professional membership.
+        </p>
+
+        <div class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- 1. Highlighted Credential: Certified Offensive Security Associate (COSA) -->
+          <div class="glass-card relative rounded-2xl border-emerald-500/45 p-6 shadow-lg shadow-emerald-500/10 sm:col-span-2 lg:col-span-1">
+            <div class="flex items-center justify-between">
+              <span class="rounded-xl bg-gradient-to-br from-emerald-500/25 to-cyan-500/20 p-2.5 text-emerald-400">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+                </svg>
+              </span>
+              <span class="rounded-full border border-emerald-500/40 bg-gradient-to-r from-emerald-500/20 to-cyan-500/20 px-3 py-0.5 font-mono text-[11px] font-bold text-emerald-300">
+                CERTIFIED • COSA
+              </span>
+            </div>
+            <h3 class="mt-4 font-display text-lg font-bold text-white">
+              Certified Offensive Security Associate (COSA)
+            </h3>
+            <p class="mt-1 font-mono text-xs font-semibold text-cyan-300">The Cyber Ledger Academy</p>
+            <p class="mt-3 text-xs leading-relaxed text-slate-300">
+              Validated practical competency in offensive security operations, attack-surface enumeration, exploitation workflows, and structured vulnerability reporting.
+            </p>
+          </div>
+
+          <!-- 2. Cybersecurity & Penetration Testing Internship (TechBiz Security) -->
+          <div class="glass-card rounded-2xl p-6">
+            <div class="flex items-center justify-between">
+              <span class="rounded-xl bg-cyan-500/15 p-2.5 text-cyan-400">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+              </span>
+              <span class="font-mono text-xs font-semibold text-emerald-400">180 Pts • Tied 1st</span>
+            </div>
+            <h3 class="mt-4 font-display text-base font-bold text-white">
+              Cybersecurity &amp; Penetration Testing Internship
+            </h3>
+            <p class="mt-1 font-mono text-xs text-cyan-300">TechBiz Security (Cohort Batch B-503)</p>
+            <p class="mt-3 text-xs leading-relaxed text-slate-400">
+              Finished tied for 1st place with 180 points across supervised offensive labs and the Metasploitable 2 penetration testing capstone.
+            </p>
+          </div>
+
+          <!-- 3. Cybersecurity Graduate — TS Academy -->
+          <div class="glass-card rounded-2xl p-6">
+            <div class="flex items-center justify-between">
+              <span class="rounded-xl bg-emerald-500/15 p-2.5 text-emerald-400">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                </svg>
+              </span>
+              <span class="font-mono text-xs text-cyan-400">Graduate</span>
+            </div>
+            <h3 class="mt-4 font-display text-base font-bold text-white">Cybersecurity Graduate</h3>
+            <p class="mt-1 font-mono text-xs text-cyan-300">TS Academy</p>
+            <p class="mt-3 text-xs leading-relaxed text-slate-400">
+              Completed intensive cybersecurity training culminating in an evidence-backed penetration testing capstone and remediation portfolio.
+            </p>
+          </div>
+
+          <!-- 4. Cyber Security Experts Association of Nigeria (CSEAN) -->
+          <div class="glass-card rounded-2xl p-6">
+            <div class="flex items-center justify-between">
+              <span class="rounded-xl bg-cyan-500/15 p-2.5 text-cyan-400">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </span>
+              <span class="font-mono text-xs text-emerald-400">Member</span>
+            </div>
+            <h3 class="mt-4 font-display text-base font-bold text-white">
+              Cyber Security Experts Association of Nigeria (CSEAN)
+            </h3>
+            <p class="mt-1 font-mono text-xs text-cyan-300">Professional Membership</p>
+            <p class="mt-3 text-xs leading-relaxed text-slate-400">
+              Active member aligned with national and international ethical security standards, continuous research, and professional accountability.
+            </p>
+          </div>
+
+          <!-- 5. Networkwalks Technologies -->
+          <div class="glass-card rounded-2xl p-6 sm:col-span-2">
+            <div class="flex items-center justify-between">
+              <span class="rounded-xl bg-emerald-500/15 p-2.5 text-emerald-400">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                </svg>
+              </span>
+              <span class="font-mono text-xs text-cyan-400">Network Security</span>
+            </div>
+            <h3 class="mt-4 font-display text-base font-bold text-white">Networkwalks Technologies</h3>
+            <p class="mt-1 font-mono text-xs text-cyan-300">Cybersecurity &amp; Network Security Training</p>
+            <p class="mt-3 text-xs leading-relaxed text-slate-400 sm:text-sm">
+              Hands-on training in enterprise network defense, packet analysis, protocol security, and threat detection across simulated infrastructure environments.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. TECHNICAL ARSENAL & CORE SERVICES (#about)
+         ===================================================================== -->
+    <section id="about" class="border-t border-slate-800/80 py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-400">// 04. Arsenal &amp; Services</span>
+        <h2 class="mt-2 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">Technical Tooling &amp; Security Services</h2>
+
+        <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <!-- Left 5 Cols: Offensive Tooling -->
+          <div class="glass-card rounded-2xl p-6 lg:col-span-5">
+            <h3 class="flex items-center gap-2 font-display text-lg font-bold text-white">
+              <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+              Offensive Security Tooling
+            </h3>
+            <p class="mt-1.5 text-xs text-slate-400">Core platforms and utilities deployed across assessments.</p>
+
+            <div class="mt-5 flex flex-wrap gap-2.5 font-mono text-xs">
+              <span class="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2 text-emerald-300">Kali Linux</span>
+              <span class="rounded-xl border border-slate-700 bg-[#070B12] px-3.5 py-2 text-slate-200">Nmap</span>
+              <span class="rounded-xl border border-slate-700 bg-[#070B12] px-3.5 py-2 text-slate-200">Metasploit Framework</span>
+              <span class="rounded-xl border border-slate-700 bg-[#070B12] px-3.5 py-2 text-slate-200">Burp Suite</span>
+              <span class="rounded-xl border border-slate-700 bg-[#070B12] px-3.5 py-2 text-slate-200">Wireshark</span>
+              <span class="rounded-xl border border-slate-700 bg-[#070B12] px-3.5 py-2 text-slate-200">Gobuster / Dirb</span>
+              <span class="rounded-xl border border-slate-700 bg-[#070B12] px-3.5 py-2 text-slate-200">Hydra / John</span>
+              <span class="rounded-xl border border-slate-700 bg-[#070B12] px-3.5 py-2 text-slate-200">Netcat</span>
+            </div>
+
+            <!-- Terminal Snippet -->
+            <div class="mt-6 rounded-xl border border-slate-800 bg-[#070B12] p-4 font-mono text-xs text-slate-300">
+              <div class="mb-2 flex items-center gap-1.5 text-slate-500">
+                <span class="h-2 w-2 rounded-full bg-rose-500/80"></span>
+                <span class="h-2 w-2 rounded-full bg-amber-500/80"></span>
+                <span class="h-2 w-2 rounded-full bg-emerald-500/80"></span>
+                <span class="ml-1.5">whoisisaiah@kali:~</span>
+              </div>
+              <p class="text-emerald-400">$ id</p>
+              <p class="text-slate-200">uid=0(root) gid=0(root) groups=0(root)</p>
+              <p class="mt-1.5 text-cyan-400">$ status --readiness</p>
+              <p class="text-slate-300">Ready for VAPT, Pentesting &amp; Security Analyst roles.</p>
+            </div>
+          </div>
+
+          <!-- Right 7 Cols: 3 Core Services -->
+          <div class="grid grid-cols-1 gap-4 lg:col-span-7">
+            <div class="glass-card rounded-2xl p-6">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display text-base font-bold text-white sm:text-lg">Network &amp; Infrastructure Pentesting</h3>
+                <span class="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 font-mono text-[11px] text-emerald-300">TCP/UDP</span>
+              </div>
+              <p class="mt-2 text-xs leading-relaxed text-slate-300 sm:text-sm">
+                Full-spectrum port discovery, service version fingerprinting, outdated daemon identification, SSL/TLS cipher auditing, and privilege escalation validation across Linux and network hosts.
+              </p>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display text-base font-bold text-white sm:text-lg">Web Application Vulnerability Assessment</h3>
+                <span class="rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1 font-mono text-[11px] text-cyan-300">OWASP</span>
+              </div>
+              <p class="mt-2 text-xs leading-relaxed text-slate-300 sm:text-sm">
+                Directory and endpoint enumeration, authentication and session security reviews, CSRF/XSS testing, file upload bypass checks, and exposed administrative panel discovery.
+              </p>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display text-base font-bold text-white sm:text-lg">Executive &amp; Technical Remediation Reporting</h3>
+                <span class="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 font-mono text-[11px] text-emerald-300">CVSS</span>
+              </div>
+              <p class="mt-2 text-xs leading-relaxed text-slate-300 sm:text-sm">
+                Clear risk scoring, reproducible step-by-step proof-of-concept documentation, and prioritized hardening recommendations tailored for both leadership and engineering teams.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7. DIRECT CONTACT & ENGAGEMENT HUB (#contact)
+         ===================================================================== -->
+    <section id="contact" class="border-t border-slate-800/80 bg-[#090E18]/90 py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="max-w-2xl">
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">// 05. Direct Contact Hub</span>
+          <h2 class="mt-2 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">Connect or Send a Message</h2>
+          <p class="mt-2 text-sm text-slate-400 sm:text-base">
+            Send an inquiry directly using the form below or connect through WhatsApp, LinkedIn, X, GitHub, or Email.
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <!-- Left 5 Columns: Direct Clickable Contact & Social Cards -->
+          <div class="space-y-3.5 lg:col-span-5">
+
+            <!-- 1. Email Card (Tapping scrolls smoothly to the message box & focuses it) -->
+            <div class="glass-card rounded-2xl p-4">
+              <div class="flex items-center justify-between gap-2">
+                <a href="#messageFormCard" class="scroll-to-message flex min-w-0 flex-1 items-center gap-3.5">
+                  <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-400">Email (Tap to Message)</div>
+                    <div id="emailText" class="truncate font-mono text-xs font-medium text-white sm:text-sm">salifuisaiah60@gmail.com</div>
+                  </div>
+                </a>
+                <div class="flex shrink-0 items-center gap-1.5">
+                  <button
+                    id="copyEmailBtn"
+                    type="button"
+                    class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 font-mono text-[11px] text-slate-300 transition hover:border-emerald-400 hover:text-emerald-300"
+                  >
+                    Copy
+                  </button>
+                  <a
+                    href="mailto:salifuisaiah60@gmail.com"
+                    title="Open Default Mail App"
+                    class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 font-mono text-[11px] text-cyan-300 transition hover:border-cyan-400"
+                  >
+                    App &nearr;
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. WhatsApp Card (+234 811 979 6655) -->
+            <a
+              href="https://wa.me/2348119796655"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="glass-card flex items-center justify-between rounded-2xl p-4"
+            >
+              <div class="flex items-center gap-3.5">
+                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">
+                  <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24">
+                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.486 2 2 6.486 2 12c0 1.855.507 3.591 1.389 5.084L2 22l5.066-1.329A9.946 9.946 0 0012 22c5.514 0 10-4.486 10-10S17.514 2 12 2z" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400">WhatsApp</div>
+                  <div class="font-mono text-sm font-medium text-white">+234 811 979 6655</div>
+                </div>
+              </div>
+              <span class="font-mono text-xs text-emerald-400">&nearr;</span>
+            </a>
+
+            <!-- 3. LinkedIn Card (SALIFU ISAIAH) -->
+            <!-- Tip: You can replace the href below with your direct https://www.linkedin.com/in/your-custom-slug URL anytime -->
+            <a
+              href="https://www.linkedin.com/search/results/all/?keywords=SALIFU%20ISAIAH"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="glass-card flex items-center justify-between rounded-2xl p-4"
+            >
+              <div class="flex items-center gap-3.5">
+                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-400">
+                  <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400">LinkedIn</div>
+                  <div class="font-mono text-sm font-medium text-white">SALIFU ISAIAH</div>
+                </div>
+              </div>
+              <span class="font-mono text-xs text-cyan-400">&nearr;</span>
+            </a>
+
+            <!-- 4. X (Twitter) Card (@whoisIsaiah_) -->
+            <a
+              href="https://x.com/whoisIsaiah_"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="glass-card flex items-center justify-between rounded-2xl p-4"
+            >
+              <div class="flex items-center gap-3.5">
+                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-400">
+                  <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400">X (Twitter)</div>
+                  <div class="font-mono text-sm font-medium text-white">@whoisIsaiah_</div>
+                </div>
+              </div>
+              <span class="font-mono text-xs text-cyan-400">&nearr;</span>
+            </a>
+
+            <!-- 5. GitHub Card (WhoisIsaiah) -->
+            <a
+              href="https://github.com/WhoisIsaiah"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="glass-card flex items-center justify-between rounded-2xl p-4"
+            >
+              <div class="flex items-center gap-3.5">
+                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">
+                  <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400">GitHub</div>
+                  <div class="font-mono text-sm font-medium text-white">WhoisIsaiah</div>
+                </div>
+              </div>
+              <span class="font-mono text-xs text-emerald-400">&nearr;</span>
+            </a>
+          </div>
+
+          <!-- Right 7 Columns: Direct On-Page Message Form (Netlify-Ready) -->
+          <div id="messageFormCard" class="lg:col-span-7">
+            <div class="glass-card rounded-2xl p-6 sm:p-8">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-display text-lg font-bold text-white sm:text-xl">Send a Direct Message</h3>
+                <span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-0.5 font-mono text-[11px] text-emerald-300">
+                  salifuisaiah60@gmail.com
+                </span>
+              </div>
+              <p class="mt-1.5 text-xs text-slate-400">
+                Write your message below—submissions go straight to your Netlify dashboard and can also be forwarded to <span class="font-mono text-slate-300">salifuisaiah60@gmail.com</span>.
+              </p>
+
+              <form
+                id="contactForm"
+                name="contact"
+                method="POST"
+                data-netlify="true"
+                netlify-honeypot="bot-field"
+                class="mt-6 space-y-4"
+              >
+                <input type="hidden" name="form-name" value="contact" />
+                <p class="hidden">
+                  <label>Do not fill this out: <input name="bot-field" /></label>
+                </p>
+
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label for="senderName" class="block font-mono text-xs font-semibold uppercase tracking-wider text-slate-300">Your Name</label>
+                    <input
+                      id="senderName"
+                      name="name"
+                      type="text"
+                      required
+                      placeholder="Recruiter / Client Name"
+                      class="mt-1.5 w-full rounded-xl border border-slate-700 bg-[#070B12] px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-emerald-400 focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label for="senderEmail" class="block font-mono text-xs font-semibold uppercase tracking-wider text-slate-300">Your Email</label>
+                    <input
+                      id="senderEmail"
+                      name="email"
+                      type="email"
+                      required
+                      placeholder="you@organization.com"
+                      class="mt-1.5 w-full rounded-xl border border-slate-700 bg-[#070B12] px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-emerald-400 focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="engagementType" class="block font-mono text-xs font-semibold uppercase tracking-wider text-slate-300">Engagement Type</label>
+                  <select
+                    id="engagementType"
+                    name="engagement_type"
+                    class="mt-1.5 w-full rounded-xl border border-slate-700 bg-[#070B12] px-4 py-3 text-sm text-white focus:border-emerald-400 focus:outline-none"
+                  >
+                    <option value="Penetration Testing / VAPT">Network or Web Penetration Testing (VAPT)</option>
+                    <option value="Cybersecurity Role / Internship">Cybersecurity Analyst / Pentester Role</option>
+                    <option value="Security Audit & Remediation">Vulnerability Audit &amp; Remediation Report</option>
+                    <option value="General Inquiry">General Collaboration / Inquiry</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="senderMessage" class="block font-mono text-xs font-semibold uppercase tracking-wider text-slate-300">Message</label>
+                  <textarea
+                    id="senderMessage"
+                    name="message"
+                    rows="4"
+                    required
+                    placeholder="Hello Salifu, I would like to discuss..."
+                    class="mt-1.5 w-full rounded-xl border border-slate-700 bg-[#070B12] px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-emerald-400 focus:outline-none"
+                  ></textarea>
+                </div>
+
+                <button
+                  type="submit"
+                  class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 px-6 py-3.5 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-500/20 transition hover:brightness-110"
+                >
+                  <span>Send Message to Salifu Isaiah</span>
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                  </svg>
+                </button>
+              </form>
+
+              <!-- Confirmation Banner -->
+              <div id="formFeedback" class="mt-4 hidden rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-4 text-xs text-emerald-200 sm:text-sm">
+                Message transmitted! Your inquiry has been logged for <strong>Salifu Isaiah</strong>.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       8. FOOTER
+       ===================================================================== -->
+  <footer class="border-t border-slate-800/80 bg-[#05080E] py-8">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-center sm:flex-row sm:px-6 sm:text-left">
+      <div>
+        <div class="font-display text-sm font-bold text-white">Whois<span class="text-emerald-400">Isaiah</span> <span class="font-mono text-xs font-normal text-slate-400">• Salifu Isaiah</span></div>
+        <p class="mt-1 text-xs text-slate-400">
+          All offensive security testing demonstrated was executed strictly within authorized, isolated lab environments.
+        </p>
+      </div>
+      <div class="flex items-center gap-4 text-xs text-slate-400">
+        <span>&copy; 2026 Salifu Isaiah</span>
+        <a href="#top" class="rounded-lg border border-slate-800 bg-[#0D1422] px-3 py-1.5 font-mono text-emerald-400 transition hover:border-emerald-500/40">
+          &uarr; Top
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL: 13-FINDING METASPLOITABLE 2 SEVERITY MATRIX
+       ===================================================================== -->
+  <div
+    id="findingsModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalHeading"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+  >
+    <div class="relative flex max-h-[88vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-slate-700 bg-[#0B111E] shadow-2xl">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between border-b border-slate-800 px-5 py-4 sm:px-6">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-wider text-emerald-400">TechBiz Security Capstone • 10.0.2.3</span>
+          <h3 id="modalHeading" class="font-display text-base font-bold text-white sm:text-lg">13-Finding Severity &amp; Remediation Matrix</h3>
+        </div>
+        <button
+          id="closeMatrixBtn"
+          type="button"
+          aria-label="Close Findings Matrix"
+          class="rounded-xl border border-slate-700 bg-slate-900 p-2 text-slate-300 transition hover:border-rose-500/50 hover:text-white"
+        >
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Table Body -->
+      <div class="overflow-y-auto p-5 sm:p-6">
+        <div class="overflow-x-auto rounded-xl border border-slate-800">
+          <table class="w-full border-collapse text-left text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-800 bg-slate-900/95 font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                <th class="px-3.5 py-3">#</th>
+                <th class="px-3.5 py-3">Vulnerability</th>
+                <th class="px-3.5 py-3">Port / Service</th>
+                <th class="px-3.5 py-3">Severity</th>
+                <th class="px-3.5 py-3">CVE &amp; Remediation</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/80 text-slate-300">
+              <tr>
+                <td class="px-3.5 py-2.5 font-mono text-slate-400">01</td>
+                <td class="px-3.5 py-2.5 font-medium text-white">vsftpd 2.3.4 Backdoor RCE</td>
+                <td class="px-3.5 py-2.5 font-mono text-xs">21/ftp</td>
+                <td class="px-3.5 py-2.5"><span class="rounded-md bg-rose-500/15 px-2 py-0.5 font-mono text-xs font-semibold text-rose-400">Critical</span></td>
+                <td class="px-3.5 py-2.5 text-xs">CVE-2011-2523 • Replace with patched SFTP/FTPS daemon</td>
+              </tr>
+              <tr>
+                <td class="px-3.5 py-2.5 font-mono text-slate-400">02</td>
+                <td class="px-3.5 py-2.5 font-medium text-white">Java RMI Registry Default Config RCE</td>
+                <td class="px-3.5 py-2.5 font-mono text-xs">1099/java-rmi</td>
+                <td class="px-3.5 py-2.5"><span class="rounded-md bg-rose-500/15 px-2 py-0.5 font-mono text-xs font-semibold text-rose-400">Critical</span></td>
+                <td class="px-3.5 py-2.5 text-xs">Disable remote class loading &amp; restrict RMI ports</td>
+              </tr>
+              <tr>
+                <td class="px-3.5 py-2.5 font-mono text-slate-400">03</td>
+                <td class="px-3.5 py-2.5 font-medium text-white">TLS Logjam — DHE_EXPORT Downgrade</td>
+                <td class="px-3.5 py-2.5 font-mono text-xs">SSL/TLS</td>
+                <td class="px-3.5 py-2.5"><span class="rounded-md bg-amber-500/15 px-2 py-0.5 font-mono text-xs font-semibold text-amber-300">High</span></td>
+                <td class="px-3.5 py-2.5 text-xs">CVE-2015-4000 • Disable export ciphers; enforce 2048-bit+ DH</td>
+              </tr>
+              <tr>
+                <td class="px-3.5 py-2.5 font-mono text-slate-400">04</td>
+                <td class="px-3.5 py-2.5">SSLv3 POODLE Information Disclosure</td>
+                <td class="px-3.5 py-2.5 font-mono text-xs">SSL/TLS</td>
+                <td class="px-3.5 py-2.5"><span class="rounded-md bg-cyan-500/15 px-2 py-0.5 font-mono text-xs font-semibold text-cyan-300">Medium</span></td>
+                <td class="px-3.5 py-2.5 text-xs">CVE-2014-3566 • Disable SSLv3; enforce TLS 1.2/1.3</td>
+              </tr>
+              <tr>
+                <td class="px-3.5 py-2.5 font-mono text-slate-400">05</td>
+                <td class="px-3.5 py-2.5">OpenSSL CCS Injection</td>
+                <td class="px-3.5 py-2.5 font-mono text-xs">SSL/TLS</td>
+                <td class="px-3.5 py-2.5"><span class="rounded-md bg-cyan-500/15 px-2 py-0.5 font-mono text-xs font-semibold text-cyan-300">Medium</span></td>
+                <td class="px-3.5 py-2.5 text-xs">CVE-2014-0224 • Upgrade OpenSSL library packages</td>
+              </tr>
+              <tr>
+                <td class="px-3.5 py-2.5 font-mono text-slate-400">06</td>
+                <td class="px-3.5 py-2.5">Anonymous Diffie-Hellman Key Exchange</td>
+                <td class="px-3.5 py-2.5 font-mono text-xs">SSL/TLS</td>
+                <td class="px-3.5 py-2.5"><span class="rounded-md bg-cyan-500/15 px-2 py-0.5 font-mono text-xs font-semibold text-cyan-300">Medium</span></td>
+                <td class="px-3.5 py-2.5 text-xs">Disable ADH cipher suites to prevent MITM</td>
+              </tr>
+              <tr>
+                <td class="px-3.5 py-2.5 font-mono text-slate-400">07</td>
+                <td class="px-3.5 py-2.5">CSRF Vulnerabilities in TWiki Web Forms</td>
+                <td class="px-3.5 py-2.5 font-mono text-xs">80/http</td>
+                <td class="px-3.5 py-2.5"><span class="rounded-md bg-cyan-500/15 px-2 py-0.5 font-mono text-xs font-semibold text-cyan-300">Medium</span></td>
+                <td class="px-3.5 py-2.5 text-xs">Implement anti-CSRF tokens &amp; SameSite cookies</td>
+              </tr>
+              <tr>
+                <td class="px-3.5 py-2.5 font-mono text-slate-400">08</td>
+                <td class="px-3.5 py-2.5">Exposed Sensitive Paths (phpinfo, phpMyAdmin)</td>
+                <td class="px-3.5 py-2.5 font-mono text-xs">80/http</td>
+                <td class="px-3.5 py-2.5"><span class="rounded-md bg-cyan-500/15 px-2 py-0.5 font-mono text-xs font-semibold text-cyan-300">Medium</span></td>
+                <td class="px-3.5 py-2.5 text-xs">Remove diagnostic scripts &amp; restrict admin access</td>
+              </tr>
+              <tr>
+                <td class="px-3.5 py-2.5 font-mono text-slate-400">09</td>
+                <td class="px-3.5 py-2.5">Apache HTTP Slowloris DoS Exposure</td>
+                <td class="px-3.5 py-2.5 font-mono text-xs">80/http</td>
+                <td class="px-3.5 py-2.5"><span class="rounded-md bg-cyan-500/15 px-2 py-0.5 font-mono text-xs font-semibold text-cyan-300">Medium</span></td>
+                <td class="px-3.5 py-2.5 text-xs">CVE-2007-6750 • Configure mod_reqtimeout &amp; rate limits</td>
+              </tr>
+              <tr>
+                <td class="px-3.5 py-2.5 font-mono text-slate-400">10</td>
+                <td class="px-3.5 py-2.5">HTTP TRACE Method Enabled</td>
+                <td class="px-3.5 py-2.5 font-mono text-xs">80/http</td>
+                <td class="px-3.5 py-2.5"><span class="rounded-md bg-slate-700/70 px-2 py-0.5 font-mono text-xs font-semibold text-slate-300">Low</span></td>
+                <td class="px-3.5 py-2.5 text-xs">Set TraceEnable Off in Apache configuration</td>
+              </tr>
+              <tr>
+                <td class="px-3.5 py-2.5 font-mono text-slate-400">11</td>
+                <td class="px-3.5 py-2.5">Apache Tomcat JSESSIONID Missing HttpOnly</td>
+                <td class="px-3.5 py-2.5 font-mono text-xs">8180/http</td>
+                <td class="px-3.5 py-2.5"><span class="rounded-md bg-slate-700/70 px-2 py-0.5 font-mono text-xs font-semibold text-slate-300">Low</span></td>
+                <td class="px-3.5 py-2.5 text-xs">Enable HttpOnly &amp; Secure flags on session cookies</td>
+              </tr>
+              <tr>
+                <td class="px-3.5 py-2.5 font-mono text-slate-400">12</td>
+                <td class="px-3.5 py-2.5">SMB Legacy Checks (ms10-054 / ms10-061)</td>
+                <td class="px-3.5 py-2.5 font-mono text-xs">139,445/smb</td>
+                <td class="px-3.5 py-2.5"><span class="rounded-md bg-emerald-500/10 px-2 py-0.5 font-mono text-xs text-emerald-300">Info</span></td>
+                <td class="px-3.5 py-2.5 text-xs">Not vulnerable • Disable legacy SMBv1 protocol</td>
+              </tr>
+              <tr>
+                <td class="px-3.5 py-2.5 font-mono text-slate-400">13</td>
+                <td class="px-3.5 py-2.5">SMTP Exim Vulnerability Check</td>
+                <td class="px-3.5 py-2.5 font-mono text-xs">25/smtp</td>
+                <td class="px-3.5 py-2.5"><span class="rounded-md bg-emerald-500/10 px-2 py-0.5 font-mono text-xs text-emerald-300">Info</span></td>
+                <td class="px-3.5 py-2.5 text-xs">CVE-2010-4344 (Clean) • Restrict external relay</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 px-5 py-3.5 sm:px-6">
+        <span class="text-xs text-slate-400">Full terminal screenshots &amp; PDF report hosted on GitHub.</span>
+        <a
+          href="https://github.com/WhoisIsaiah/TechBiz-Security-Capstone-Pentest-Metasploitable2"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 px-4 py-2 text-xs font-semibold text-slate-950 transition hover:brightness-110"
+        >
+          <span>Open GitHub Evidence</span>
+          <span>&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       VANILLA JAVASCRIPT: NAVIGATION, METHODOLOGY TABS, MODAL & SMART SCROLL
+       ===================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Mobile Navigation Toggle
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const menuIconOpen = document.getElementById('menuIconOpen');
+      const menuIconClose = document.getElementById('menuIconClose');
+
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.toggle('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+          menuIconOpen.classList.toggle('hidden', !isHidden);
+          menuIconClose.classList.toggle('hidden', isHidden);
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            menuIconOpen.classList.remove('hidden');
+            menuIconClose.classList.add('hidden');
+          });
+        });
+      }
+
+      // 2. Smooth Scroll & Auto-Focus Message Box when tapping Email / Hire CTAs
+      const messageCard = document.getElementById('messageFormCard');
+      const senderNameInput = document.getElementById('senderName');
+
+      document.querySelectorAll('.scroll-to-message').forEach((trigger) => {
+        trigger.addEventListener('click', (e) => {
+          if (messageCard) {
+            e.preventDefault();
+            messageCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(() => {
+              if (senderNameInput) senderNameInput.focus({ preventScroll: true });
+            }, 450);
+          }
+        });
+      });
+
+      // 3. Interactive 4-Phase Penetration Testing Methodology Switcher
+      const phases = [
+        {
+          title: '01. Reconnaissance & Target Baseline',
+          badge: 'Active Host & Boundary Verification',
+          objective: 'Confirm authorized engagement scope, validate live target reachability, and establish latency/TTL baselines before initiating port sweeps.',
+          commands: 'ping -c 4 10.0.2.3\narp-scan --localnet\nwhois / dig target-scope',
+          deliverable: 'Verified live target IP inventory, network reachability confirmation, and documented rules-of-engagement baseline.',
+        },
+        {
+          title: '02. Scanning & Service Enumeration',
+          badge: 'Full 65,535 TCP Port Coverage',
+          objective: 'Enumerate every open port, fingerprint running service versions, and run targeted NSE vulnerability and web directory discovery scripts.',
+          commands: 'nmap -sV -p- 10.0.2.3\nnmap --script vuln 10.0.2.3\ngobuster dir -u http://10.0.2.3 -w common.txt',
+          deliverable: 'Complete attack-surface inventory and CVE vulnerability matrix prioritized by severity.',
+        },
+        {
+          title: '03. Exploitation & Privilege Verification',
+          badge: 'Controlled Proof-of-Concept',
+          objective: 'Validate critical attack vectors safely in an isolated lab environment to confirm exploitability and verify privilege levels.',
+          commands: 'msfconsole -q\nuse exploit/unix/ftp/vsftpd_234_backdoor\nset RHOSTS 10.0.2.3 && run\nid && whoami',
+          deliverable: 'Reproducible proof-of-concept command logs confirming root access (uid=0) and real-world business impact.',
+        },
+        {
+          title: '04. Reporting & Remediation Roadmap',
+          badge: 'Executive & Technical Deliverables',
+          objective: 'Consolidate all technical evidence, CVSS ratings, and step-by-step hardening fixes into an executive-ready penetration test report.',
+          commands: 'Consolidate 16 evidence figures\nMap CVEs to remediation controls\nPublish README.md & PDF Report',
+          deliverable: 'Structured penetration test report enabling engineering teams to patch critical and high-risk flaws immediately.',
+        },
+      ];
+
+      const phaseButtons = document.querySelectorAll('.phase-btn');
+      const phaseTitle = document.getElementById('phaseTitle');
+      const phaseBadge = document.getElementById('phaseBadge');
+      const phaseObjective = document.getElementById('phaseObjective');
+      const phaseCommands = document.getElementById('phaseCommands');
+      const phaseDeliverable = document.getElementById('phaseDeliverable');
+
+      phaseButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-phase'));
+          const data = phases[idx];
+          if (!data) return;
+
+          phaseButtons.forEach((b) => {
+            b.classList.remove('active', 'border-emerald-500/60', 'bg-emerald-500/15');
+            b.classList.add('border-slate-800', 'bg-[#070B12]/90');
+            const label = b.querySelector('span:first-child');
+            if (label) {
+              label.classList.remove('text-emerald-400');
+              label.classList.add('text-slate-400');
+            }
+          });
+
+          btn.classList.add('active', 'border-emerald-500/60', 'bg-emerald-500/15');
+          btn.classList.remove('border-slate-800', 'bg-[#070B12]/90');
+          const activeLabel = btn.querySelector('span:first-child');
+          if (activeLabel) {
+            activeLabel.classList.add('text-emerald-400');
+            activeLabel.classList.remove('text-slate-400');
+          }
+
+          phaseTitle.textContent = data.title;
+          phaseBadge.textContent = data.badge;
+          phaseObjective.textContent = data.objective;
+          phaseCommands.textContent = data.commands;
+          phaseDeliverable.textContent = data.deliverable;
+        });
+      });
+
+      // 4. Findings Matrix Modal Controls
+      const findingsModal = document.getElementById('findingsModal');
+      const openMatrixBtn = document.getElementById('openMatrixBtn');
+      const closeMatrixBtn = document.getElementById('closeMatrixBtn');
+
+      const openModal = () => {
+        if (!findingsModal) return;
+        findingsModal.classList.remove('hidden');
+        findingsModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      };
+
+      const closeModal = () => {
+        if (!findingsModal) return;
+        findingsModal.classList.add('hidden');
+        findingsModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      };
+
+      if (openMatrixBtn) openMatrixBtn.addEventListener('click', openModal);
+      if (closeMatrixBtn) closeMatrixBtn.addEventListener('click', closeModal);
+      if (findingsModal) {
+        findingsModal.addEventListener('click', (e) => {
+          if (e.target === findingsModal) closeModal();
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && findingsModal && !findingsModal.classList.contains('hidden')) {
+          closeModal();
+        }
+      });
+
+      // 5. One-Click Email Copy
+      const copyEmailBtn = document.getElementById('copyEmailBtn');
+      const emailText = document.getElementById('emailText');
+
+      if (copyEmailBtn && emailText) {
+        copyEmailBtn.addEventListener('click', () => {
+          const text = emailText.textContent.trim();
+          const tempInput = document.createElement('textarea');
+          tempInput.value = text;
+          tempInput.setAttribute('readonly', '');
+          tempInput.style.position = 'absolute';
+          tempInput.style.left = '-9999px';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          try {
+            document.execCommand('copy');
+            copyEmailBtn.textContent = 'Copied!';
+            copyEmailBtn.classList.add('border-emerald-400', 'text-emerald-300');
+            setTimeout(() => {
+              copyEmailBtn.textContent = 'Copy';
+              copyEmailBtn.classList.remove('border-emerald-400', 'text-emerald-300');
+            }, 2000);
+          } catch (err) {
+            copyEmailBtn.textContent = 'Error';
+          }
+          document.body.removeChild(tempInput);
+        });
+      }
+
+      // 6. Netlify Contact Form Handling
+      const contactForm = document.getElementById('contactForm');
+      const formFeedback = document.getElementById('formFeedback');
+
+      if (contactForm && formFeedback) {
+        contactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const formData = new FormData(contactForm);
+          fetch('/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams(formData).toString(),
+          })
+            .catch(() => {})
+            .finally(() => {
+              formFeedback.classList.remove('hidden');
+              contactForm.reset();
+            });
+        });
+      }
+    });
+  </script>
+</body>
+</html>
